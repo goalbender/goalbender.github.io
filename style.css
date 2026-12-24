@@ -1,0 +1,60 @@
+/* The game's look: dark pitch green, white lines and the target goal's gold. */
+:root {
+  --bg: #1b4d26;
+  --card: #143a1d;
+  --line: rgba(255, 255, 255, 0.85);
+  --text: #ffffff;
+  --soft: #dcead9;
+  --gold: #ffd23f;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg) repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.025) 0 120px, transparent 120px 240px);
+  color: var(--text);
+  font: 18px/1.6 ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+main { max-width: 720px; margin: 0 auto; padding: 40px 20px 64px; }
+main.home { max-width: 1000px; }
+h1, h2, h3 { line-height: 1.2; font-weight: 800; text-wrap: balance; }
+h1 { color: var(--gold); font-size: 2.2rem; margin: 0 0 8px; }
+h2 { color: var(--gold); font-size: 1.5rem; margin: 32px 0 8px; }
+h3 { font-size: 1.15rem; margin: 0 0 4px; }
+p, li { color: var(--soft); overflow-wrap: anywhere; }
+strong { color: var(--text); }
+a { color: var(--gold); text-underline-offset: 3px; }
+a:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
+.muted { font-size: 0.9rem; }
+footer { margin-top: 48px; font-size: 0.9rem; }
+
+/* Home page */
+.hero {
+  display: grid;
+  place-items: center;
+  height: clamp(280px, 46vw, 500px);
+  padding: 24px;
+  background: url("images/hero.svg") 50% 40% / cover no-repeat;
+  border-bottom: 4px solid var(--line);
+}
+.hero h1 { margin: 0; width: min(78vw, 480px); }
+.hero img { display: block; width: 100%; height: auto; }
+.home section { margin: 0 0 64px; }
+.home h2 { font-size: clamp(1.6rem, 4vw, 2.1rem); margin: 0 0 12px; }
+.intro { max-width: 680px; }
+.intro p { font-size: 1.1rem; }
+.intro .tagline { color: var(--gold); font-size: clamp(1.8rem, 6vw, 2.6rem); font-weight: 800; line-height: 1.15; margin: 0 0 14px; }
+.feature { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+.feature img { display: block; width: 100%; height: auto; border: 4px solid var(--line); border-radius: 14px; }
+.modes { list-style: none; padding: 0; margin: 20px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.modes li, .card { background: var(--card); border: 2px solid rgba(255, 255, 255, 0.25); border-radius: 14px; padding: 18px 20px; }
+.modes p, .card p { margin: 0; }
+.card h2 { margin-top: 0; }
+.list { padding-left: 1.2em; margin: 0; }
+.list li { margin-bottom: 8px; }
+.list li::marker { color: var(--gold); }
+
+@media (max-width: 700px) {
+  .feature, .modes { grid-template-columns: 1fr; }
+  .feature { gap: 24px; }
+  .home section { margin-bottom: 48px; }
+}
